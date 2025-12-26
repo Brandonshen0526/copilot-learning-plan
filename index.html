@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang='zh'>
+<head>
+<meta charset='UTF-8'>
+<title>Copilot 英文學習計畫</title>
+<style>
+  body { font-family: Arial, sans-serif; background-color: #f9f9f9; margin: 20px; }
+  h1 { color: #3A8DFF; text-align: center; }
+  table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+  th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+  th { background-color: #3A8DFF; color: white; }
+  tr:nth-child(even) { background-color: #f2f2f2; }
+  button { background-color: #FFD166; border: none; padding: 6px 12px; cursor: pointer; border-radius: 4px; margin: 2px; }
+  #progress-container { width: 100%; background-color: #ddd; border-radius: 8px; margin-top: 20px; }
+  #progress-bar { width: 0%; height: 20px; background-color: #3A8DFF; border-radius: 8px; text-align: center; color: white; font-weight: bold; }
+  #reset-btn { background-color: #E63946; color: white; margin-top: 10px; padding: 8px 16px; border-radius: 6px; }
+</style>
+<script>
+let totalTasks = 20; // 總指令數
+let completedTasks = 0;
+
+// 初始化進度
+window.onload = function() {
+  if(localStorage.getItem('completedTasks')) {
+    completedTasks = parseInt(localStorage.getItem('completedTasks'));
+    updateProgress();
+  }
+}
+
+function copyText(text) {
+  navigator.clipboard.writeText(text);
+  alert('指令已複製: ' + text);
+  completedTasks++;
+  localStorage.setItem('completedTasks', completedTasks);
+  updateProgress();
+}
+
+function updateProgress() {
+  let percent = Math.min((completedTasks / totalTasks) * 100, 100);
+  document.getElementById('progress-bar').style.width = percent + '%';
+  document.getElementById('progress-bar').innerText = Math.round(percent) + '%';
+}
+
+function resetProgress() {
+  completedTasks = 0;
+  localStorage.setItem('completedTasks', completedTasks);
+  updateProgress();
+}
+</script>
+</head>
+<body>
+<h1>一週 Copilot 英文學習計畫</h1>
+<div id='progress-container'>
+  <div id='progress-bar'>0%</div>
+</div>
+<button id='reset-btn' onclick='resetProgress()'>重置進度</button>
+<table>
+<tr><th>Day</th><th>學習內容</th><th>Copilot 指令</th></tr>
+<tr><td>Day 1</td><td>單字 + 發音</td><td>
+<button onclick="copyText('請給我 10 個旅遊相關英文單字，附音標與例句')">複製指令 1</button>
+<button onclick="copyText('請播放正確發音並拆解音節')">複製指令 2</button>
+<button onclick="copyText('我錄音後，請幫我分析發音並給分')">複製指令 3</button>
+</td></tr>
+<tr><td>Day 2</td><td>文法 + 聽力</td><td>
+<button onclick="copyText('請解釋現在完成式並舉 5 個例句')">複製指令 1</button>
+<button onclick="copyText('幫我出 5 題現在完成式填空題')">複製指令 2</button>
+<button onclick="copyText('推薦一段 5 分鐘英文 Podcast 並出 3 個理解問題')">複製指令 3</button>
+</td></tr>
+<tr><td>Day 3</td><td>寫作 + 語調</td><td>
+<button onclick="copyText('請給我一個短文題目：My Favorite Hobby')">複製指令 1</button>
+<button onclick="copyText('幫我檢查文法並提供更自然的表達')">複製指令 2</button>
+<button onclick="copyText('請示範自然語調並標註重音')">複製指令 3</button>
+</td></tr>
+<tr><td>Day 4</td><td>閱讀 + 語調</td><td>
+<button onclick="copyText('請提供一篇 200 字英文新聞並做摘要')">複製指令 1</button>
+<button onclick="copyText('幫我出 5 個閱讀理解問題')">複製指令 2</button>
+<button onclick="copyText('請示範朗讀並標註重音與語調')">複製指令 3</button>
+</td></tr>
+<tr><td>Day 5</td><td>口語對話</td><td>
+<button onclick="copyText('請和我模擬訂飯店的英文對話，並在我錯誤時糾正')">複製指令 1</button>
+<button onclick="copyText('請給我 3 個更自然的回答建議')">複製指令 2</button>
+</td></tr>
+<tr><td>Day 6</td><td>發音挑戰</td><td>
+<button onclick="copyText('請給我 10 個常見易錯單字並附音標')">複製指令 1</button>
+<button onclick="copyText('我錄音後，請幫我分析發音並指出錯誤音節')">複製指令 2</button>
+<button onclick="copyText('請示範句子連音並標註重音')">複製指令 3</button>
+</td></tr>
+<tr><td>Day 7</td><td>總複習 + 測驗</td><td>
+<button onclick="copyText('請幫我出一個綜合測驗（單字 + 文法 + 聽力）')">複製指令 1</button>
+<button onclick="copyText('分析我的錯誤並給下週學習建議')">複製指令 2</button>
+</td></tr>
+</table>
+</body>
+</html>
